@@ -1,0 +1,62 @@
+[project]
+name = "velo-vista"
+version = "0.1.0"
+description = "A high-performance cycling analytics platform built with a modern asynchronous Python stack including FastAPI, Celery, and SQLAlchemy."
+authors = [{ name = "Krish Ganatra", email = "ganatrakrish2882005@gmail.com" }]
+requires-python = ">=3.11"
+readme = "README.md"
+license = { text = "MIT" }
+
+dependencies = [
+    "fastapi>=0.111.0",
+    "uvicorn[standard]>=0.29.0",
+    "python-multipart>=0.0.9",
+    "itsdangerous>=2.2.0",
+
+    "cryptography>=42.0.8",
+    "python-jose[cryptography]>=3.3.0",
+    "passlib[bcrypt]",
+
+    "sqlalchemy[asyncio]>=2.0.29",
+    "psycopg[binary]",
+    "alembic>=1.13.1",
+    "asyncpg>=0.29.0",
+
+    "celery>=5.4.0",
+    "redis>=5.0.4",
+
+    "httpx>=0.27.0",
+    "authlib>=1.3.0",
+
+    "pydantic>=2.7.1",
+    "pydantic-settings>=2.2.1",
+
+    "jinja2>=3.1.4",
+
+    "structlog>=24.1.0",
+]
+
+[tool.pdm.dev-dependencies]
+dev = ["ruff", "pytest", "pytest-asyncio"]
+
+[build-system]
+requires = ["pdm-backend"]
+build-backend = "pdm.backend"
+
+
+[tool.ruff]
+target-version = "py311"
+line-length = 88
+
+[tool.ruff.lint]
+select = ["E", "W", "F", "I", "UP", "B", "C4", "SIM", "TID"]
+fixable = ["ALL"]
+
+[tool.ruff.format]
+quote-style = "double"
+indent-style = "space"
+docstring-code-format = true
+
+[tool.black]
+line-length = 88
+target-version = ['py311']
